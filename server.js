@@ -3,9 +3,36 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
+const { MongoClient, ObjectId } = require('mongodb');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const MONGODB_URI = process.env.MONGODB_URI || '';
+const DB_NAME = process.env.DB_NAME || 'afterschool';
+
+let db = null;
+let localLessons = JSON.parse(fs.readFileSync(path.join(__dirname, 'lessons.json'), 'utf-8'));
+let localOrders = [];
+
+/**
+ * Connects to MongoDB Atlas using the native Node.js driver.
+ * Falls back to local lessons.json data if the connection string is a placeholder or unreachable.
+ * @returns {Promise<void>}
+ */
+async function connectToDatabase() {
+  if (!MONGODB_URI || MONGODB_URI.includes('<username>')) {
+    console.log('Using local lessons.json data (MongoDB URI is a placeholder).');
+    return;
+  }
+  try {
+    const client = new MongoClient(MONGODB_URI);
+    await client.connect();
+    db = client.db(DB_NAME);
+    console.log(`Connected to MongoDB Atlas database: ${DB_NAME}`);
+  } catch (error) {
+    console.error('MongoDB connection failed, falling back to local lessons.json:', error.message);
+  }
+}
 
 app.use(cors());
 app.use(express.json());
@@ -50,6 +77,8 @@ app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'After School Classes API is running' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+connectToDatabase().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
 });
