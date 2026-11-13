@@ -196,6 +196,38 @@ app.get('/search', async (req, res) => {
   }
 });
 
+/**
+ * GET /teachers
+ * Returns a list of unique teachers with their first name, last name, and associated lessons.
+ * @param {import('express').Request} req - Express request object.
+ * @param {import('express').Response} res - Express response object.
+ */
+app.get('/teachers', async (req, res) => {
+  try {
+    const lessons = db
+      ? await db.collection('lesson').find({}).toArray()
+      : localLessons;
+
+    const teacherMap = {};
+    for (const lesson of lessons) {
+      const fullName = `${lesson.teacherFirstName} ${lesson.teacherLastName}`;
+      if (!teacherMap[fullName]) {
+        teacherMap[fullName] = {
+          firstName: lesson.teacherFirstName,
+          lastName: lesson.teacherLastName,
+          fullName,
+          lessons: []
+        };
+      }
+      teacherMap[fullName].lessons.push(lesson);
+    }
+
+    res.json(Object.values(teacherMap));
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to retrieve teachers' });
+  }
+});
+
 connectToDatabase().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
