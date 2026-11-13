@@ -95,6 +95,42 @@ app.get('/lessons', async (req, res) => {
   }
 });
 
+/**
+ * POST /orders
+ * Saves a new order into the 'order' collection with customer details and ordered lessons.
+ * @param {import('express').Request} req - Express request object.
+ * @param {import('express').Response} res - Express response object.
+ */
+app.post('/orders', async (req, res) => {
+  try {
+    const { name, phone, lessonIDs, space, items } = req.body;
+    if (!name || !phone || !Array.isArray(lessonIDs) || lessonIDs.length === 0) {
+      return res.status(400).json({ error: 'Invalid order payload' });
+    }
+
+    const newOrder = {
+      name,
+      phone,
+      lessonIDs,
+      space: Number(space) || lessonIDs.length,
+      items: Array.isArray(items) ? items : [],
+      createdAt: new Date().toISOString()
+    };
+
+    if (db) {
+      const result = await db.collection('order').insertOne(newOrder);
+      return res.status(201).json({ message: 'Order created', orderId: result.insertedId });
+    }
+
+    const localId = new ObjectId().toString();
+    const savedOrder = { _id: localId, ...newOrder };
+    localOrders.push(savedOrder);
+    res.status(201).json({ message: 'Order created', orderId: localId });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to save order' });
+  }
+});
+
 connectToDatabase().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
