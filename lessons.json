@@ -6,7 +6,7 @@
     "price": 100,
     "space": 5,
     "icon": "fa-solid fa-calculator",
-    "image": "math.svg",
+    "image": "math.jpeg",
     "teacherFirstName": "Alan",
     "teacherLastName": "Turing"
   },
@@ -17,7 +17,7 @@
     "price": 80,
     "space": 5,
     "icon": "fa-solid fa-book-open",
-    "image": "english.svg",
+    "image": "english.jpeg",
     "teacherFirstName": "Jane",
     "teacherLastName": "Austen"
   },
@@ -28,7 +28,7 @@
     "price": 90,
     "space": 5,
     "icon": "fa-solid fa-flask",
-    "image": "science.svg",
+    "image": "science.jpeg",
     "teacherFirstName": "Marie",
     "teacherLastName": "Curie"
   },
@@ -39,7 +39,7 @@
     "price": 75,
     "space": 5,
     "icon": "fa-solid fa-landmark",
-    "image": "history.svg",
+    "image": "history.jpeg",
     "teacherFirstName": "Jane",
     "teacherLastName": "Austen"
   },
@@ -50,7 +50,7 @@
     "price": 85,
     "space": 5,
     "icon": "fa-solid fa-earth-europe",
-    "image": "geography.svg",
+    "image": "geography.jpeg",
     "teacherFirstName": "David",
     "teacherLastName": "Attenborough"
   },
@@ -61,7 +61,7 @@
     "price": 120,
     "space": 5,
     "icon": "fa-solid fa-laptop-code",
-    "image": "coding.svg",
+    "image": "coding.jpeg",
     "teacherFirstName": "Alan",
     "teacherLastName": "Turing"
   },
@@ -72,7 +72,7 @@
     "price": 70,
     "space": 5,
     "icon": "fa-solid fa-palette",
-    "image": "art.svg",
+    "image": "art.jpeg",
     "teacherFirstName": "Clara",
     "teacherLastName": "Oswald"
   },
@@ -83,7 +83,7 @@
     "price": 95,
     "space": 5,
     "icon": "fa-solid fa-music",
-    "image": "music.svg",
+    "image": "music.jpeg",
     "teacherFirstName": "Clara",
     "teacherLastName": "Oswald"
   },
@@ -94,7 +94,7 @@
     "price": 115,
     "space": 5,
     "icon": "fa-solid fa-robot",
-    "image": "robotics.svg",
+    "image": "robotics.jpeg",
     "teacherFirstName": "Marie",
     "teacherLastName": "Curie"
   },
@@ -105,7 +105,7 @@
     "price": 85,
     "space": 5,
     "icon": "fa-solid fa-language",
-    "image": "french.svg",
+    "image": "french.jpeg",
     "teacherFirstName": "David",
     "teacherLastName": "Attenborough"
   }
