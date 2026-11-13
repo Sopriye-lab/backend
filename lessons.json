@@ -1,0 +1,112 @@
+[
+  {
+    "_id": "6734d0000000000000000001",
+    "topic": "Mathematics",
+    "location": "Hendon",
+    "price": 100,
+    "space": 5,
+    "icon": "fa-solid fa-calculator",
+    "image": "math.svg",
+    "teacherFirstName": "Alan",
+    "teacherLastName": "Turing"
+  },
+  {
+    "_id": "6734d0000000000000000002",
+    "topic": "English Literature",
+    "location": "Colindale",
+    "price": 80,
+    "space": 5,
+    "icon": "fa-solid fa-book-open",
+    "image": "english.svg",
+    "teacherFirstName": "Jane",
+    "teacherLastName": "Austen"
+  },
+  {
+    "_id": "6734d0000000000000000003",
+    "topic": "Science",
+    "location": "Brent Cross",
+    "price": 90,
+    "space": 5,
+    "icon": "fa-solid fa-flask",
+    "image": "science.svg",
+    "teacherFirstName": "Marie",
+    "teacherLastName": "Curie"
+  },
+  {
+    "_id": "6734d0000000000000000004",
+    "topic": "History",
+    "location": "Golders Green",
+    "price": 75,
+    "space": 5,
+    "icon": "fa-solid fa-landmark",
+    "image": "history.svg",
+    "teacherFirstName": "Jane",
+    "teacherLastName": "Austen"
+  },
+  {
+    "_id": "6734d0000000000000000005",
+    "topic": "Geography",
+    "location": "Hendon",
+    "price": 85,
+    "space": 5,
+    "icon": "fa-solid fa-earth-europe",
+    "image": "geography.svg",
+    "teacherFirstName": "David",
+    "teacherLastName": "Attenborough"
+  },
+  {
+    "_id": "6734d0000000000000000006",
+    "topic": "Computer Coding",
+    "location": "Colindale",
+    "price": 120,
+    "space": 5,
+    "icon": "fa-solid fa-laptop-code",
+    "image": "coding.svg",
+    "teacherFirstName": "Alan",
+    "teacherLastName": "Turing"
+  },
+  {
+    "_id": "6734d0000000000000000007",
+    "topic": "Art & Design",
+    "location": "Finchley",
+    "price": 70,
+    "space": 5,
+    "icon": "fa-solid fa-palette",
+    "image": "art.svg",
+    "teacherFirstName": "Clara",
+    "teacherLastName": "Oswald"
+  },
+  {
+    "_id": "6734d0000000000000000008",
+    "topic": "Music Theory",
+    "location": "Golders Green",
+    "price": 95,
+    "space": 5,
+    "icon": "fa-solid fa-music",
+    "image": "music.svg",
+    "teacherFirstName": "Clara",
+    "teacherLastName": "Oswald"
+  },
+  {
+    "_id": "6734d0000000000000000009",
+    "topic": "Robotics",
+    "location": "Brent Cross",
+    "price": 115,
+    "space": 5,
+    "icon": "fa-solid fa-robot",
+    "image": "robotics.svg",
+    "teacherFirstName": "Marie",
+    "teacherLastName": "Curie"
+  },
+  {
+    "_id": "6734d000000000000000000a",
+    "topic": "French Language",
+    "location": "Finchley",
+    "price": 85,
+    "space": 5,
+    "icon": "fa-solid fa-language",
+    "image": "french.svg",
+    "teacherFirstName": "David",
+    "teacherLastName": "Attenborough"
+  }
+]
