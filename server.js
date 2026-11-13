@@ -77,6 +77,24 @@ app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'After School Classes API is running' });
 });
 
+/**
+ * GET /lessons
+ * Returns the full list of lessons as JSON from MongoDB Atlas or local fallback.
+ * @param {import('express').Request} req - Express request object.
+ * @param {import('express').Response} res - Express response object.
+ */
+app.get('/lessons', async (req, res) => {
+  try {
+    if (db) {
+      const lessons = await db.collection('lesson').find({}).toArray();
+      return res.json(lessons);
+    }
+    res.json(localLessons);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to retrieve lessons' });
+  }
+});
+
 connectToDatabase().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
