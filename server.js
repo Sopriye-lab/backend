@@ -228,6 +228,42 @@ app.get('/teachers', async (req, res) => {
   }
 });
 
+/**
+ * GET /enrolment/:lessonid
+ * Returns the total number of slots already purchased for a given lesson ID.
+ * @param {import('express').Request} req - Express request object.
+ * @param {import('express').Response} res - Express response object.
+ */
+app.get('/enrolment/:lessonid', async (req, res) => {
+  try {
+    const lessonId = String(req.params.lessonid);
+    const orders = db
+      ? await db.collection('order').find({}).toArray()
+      : localOrders;
+
+    let enrolledCount = 0;
+    for (const order of orders) {
+      if (Array.isArray(order.items) && order.items.length > 0) {
+        for (const item of order.items) {
+          if (String(item.lessonId) === lessonId) {
+            enrolledCount += Number(item.spaces) || 1;
+          }
+        }
+      } else if (Array.isArray(order.lessonIDs)) {
+        for (const id of order.lessonIDs) {
+          if (String(id) === lessonId) {
+            enrolledCount += 1;
+          }
+        }
+      }
+    }
+
+    res.json({ lessonId, enrolled: enrolledCount });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to calculate enrolment' });
+  }
+});
+
 connectToDatabase().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
