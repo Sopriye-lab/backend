@@ -165,6 +165,37 @@ app.put('/lessons/:id', async (req, res) => {
   }
 });
 
+/**
+ * GET /search
+ * Searches lessons across topic, location, price, and space based on query parameter 'q'.
+ * @param {import('express').Request} req - Express request object.
+ * @param {import('express').Response} res - Express response object.
+ */
+app.get('/search', async (req, res) => {
+  try {
+    const query = String(req.query.q || '').trim().toLowerCase();
+    const lessons = db
+      ? await db.collection('lesson').find({}).toArray()
+      : localLessons;
+
+    if (!query) {
+      return res.json(lessons);
+    }
+
+    const filtered = lessons.filter((lesson) => {
+      const topicMatch = String(lesson.topic).toLowerCase().includes(query);
+      const locationMatch = String(lesson.location).toLowerCase().includes(query);
+      const priceMatch = String(lesson.price).toLowerCase().includes(query);
+      const spaceMatch = String(lesson.space).toLowerCase().includes(query);
+      return topicMatch || locationMatch || priceMatch || spaceMatch;
+    });
+
+    res.json(filtered);
+  } catch (error) {
+    res.status(500).json({ error: 'Search failed' });
+  }
+});
+
 connectToDatabase().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
