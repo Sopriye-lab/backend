@@ -131,6 +131,40 @@ app.post('/orders', async (req, res) => {
   }
 });
 
+/**
+ * PUT /lessons/:id
+ * Updates any attribute (such as available spaces) on a lesson in the 'lesson' collection.
+ * @param {import('express').Request} req - Express request object.
+ * @param {import('express').Response} res - Express response object.
+ */
+app.put('/lessons/:id', async (req, res) => {
+  try {
+    const lessonId = req.params.id;
+    const updates = { ...req.body };
+    delete updates._id;
+
+    if (db) {
+      const result = await db.collection('lesson').updateOne(
+        { _id: new ObjectId(lessonId) },
+        { $set: updates }
+      );
+      if (result.matchedCount === 0) {
+        return res.status(404).json({ error: 'Lesson not found' });
+      }
+      return res.json({ message: 'Lesson updated', modifiedCount: result.modifiedCount });
+    }
+
+    const index = localLessons.findIndex((l) => String(l._id) === String(lessonId));
+    if (index === -1) {
+      return res.status(404).json({ error: 'Lesson not found' });
+    }
+    localLessons[index] = { ...localLessons[index], ...updates };
+    res.json({ message: 'Lesson updated', lesson: localLessons[index] });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to update lesson' });
+  }
+});
+
 connectToDatabase().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
