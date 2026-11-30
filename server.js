@@ -12,7 +12,9 @@ const DB_NAME = process.env.DB_NAME || 'afterschool';
 
 let db = null;
 let localLessons = JSON.parse(fs.readFileSync(path.join(__dirname, 'lessons.json'), 'utf-8'));
-let localOrders = [];
+let localOrders = fs.existsSync(path.join(__dirname, 'orders.json'))
+  ? JSON.parse(fs.readFileSync(path.join(__dirname, 'orders.json'), 'utf-8'))
+  : [];
 
 /**
  * Connects to MongoDB Atlas using the native Node.js driver.
