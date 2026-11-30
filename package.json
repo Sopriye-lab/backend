@@ -4,8 +4,7 @@
   "description": "Express.js REST API for CST3144 After School Classes Web App",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "seed": "node seed.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
